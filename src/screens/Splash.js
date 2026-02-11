@@ -1,0 +1,43 @@
+import {View, Text, StyleSheet} from 'react-native';
+import React, {useEffect} from 'react';
+import {useNavigation} from '@react-navigation/native';
+
+const Splash = () => {
+  const navigation = useNavigation();
+  const logins = () => {
+    navigation.navigate('Login');
+  };
+  useEffect(() => {
+    setTimeout(() => {
+      logins();
+    }, 3000);
+  }, []);
+
+  return (
+    <View style={styles.container}>
+      {/* <Text style={styles.logo}>Register</Text> */}
+      <Text style={styles.title}> Tixmojo QR code Scanner!</Text>
+    </View>
+  );
+};
+
+export default Splash;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  logo: {
+    fontSize: 30,
+    fontWeight: '800',
+    color: '#ad1b02',
+    alignItems: 'center',
+    alignSelf: 'center',
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: 'red',
+  },
+});

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ipconfig:*)",
+      "Bash(ip addr:*)",
+      "Bash(adb logcat:*)"
+    ]
+  }
+}
