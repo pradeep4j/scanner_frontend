@@ -11,6 +11,7 @@ import {
   Alert,
 } from 'react-native';
 import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import { API_URL } from '../config'; // adjust path if needed
 const Login = () => {
@@ -56,9 +57,10 @@ const Login = () => {
       const elapsed = Date.now() - startTime;
       const remainingTime = Math.max(0, 5000 - elapsed); // Minimum 5s load screen
 
-      setTimeout(() => {
+      setTimeout(async () => {
         setShowLoading(false);
         if (response.data.userId) {
+          await AsyncStorage.setItem('@user_session', JSON.stringify(response.data));
           navigation.replace('Event', { user: response.data });
         } else {
           Alert.alert('Login Failed', 'Invalid credentials or server issue.');

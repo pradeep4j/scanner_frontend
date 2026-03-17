@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { API_URL } from '../config'; // adjust path if needed
 const Event = () => {
@@ -36,7 +37,10 @@ const Event = () => {
       headerTitleStyle: { color: 'white', fontWeight: 'bold' },
       headerTintColor: 'white',
       headerRight: () => (
-        <TouchableOpacity onPress={() => navigation.replace('Login')}>
+        <TouchableOpacity onPress={async () => {
+          await AsyncStorage.removeItem('@user_session');
+          navigation.replace('Login');
+        }}>
           <Text style={{ color: 'white', fontWeight: 'bold', marginRight: 15 }}>
             Logout
           </Text>

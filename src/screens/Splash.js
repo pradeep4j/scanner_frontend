@@ -1,16 +1,27 @@
 import {View, Text, StyleSheet} from 'react-native';
 import React, {useEffect} from 'react';
 import {useNavigation} from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Splash = () => {
   const navigation = useNavigation();
-  const logins = () => {
-    navigation.navigate('Login');
-  };
+
   useEffect(() => {
-    setTimeout(() => {
-      logins();
-    }, 3000);
+    const checkSession = async () => {
+      try {
+        const savedUser = await AsyncStorage.getItem('@user_session');
+        if (savedUser) {
+          const user = JSON.parse(savedUser);
+          navigation.replace('Event', { user });
+        } else {
+          navigation.replace('Login');
+        }
+      } catch (e) {
+        navigation.replace('Login');
+      }
+    };
+
+    setTimeout(checkSession, 2000);
   }, []);
 
   return (

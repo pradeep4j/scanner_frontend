@@ -427,10 +427,10 @@ IMAGE_BASE_URL=http://147.79.70.30
 cd android && ./gradlew clean
 
 # Build debug APK (for testing)
-./gradlew assembleDebug
+./gradlew assembleDebug --no-daemon --max-workers=2 
 
 # Build release APK
-./gradlew assembleRelease
+./gradlew assembleRelease --no-daemon --max-workers=2 
 
 # Build release AAB (for Play Store)
 ./gradlew bundleRelease

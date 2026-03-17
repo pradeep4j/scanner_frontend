@@ -113,7 +113,10 @@ const ScannerScreen = () => {
       headerTitleStyle: { color: 'white', fontWeight: 'bold' },
       headerTintColor: 'white',
       headerRight: () => (
-        <TouchableOpacity onPress={() => navigation.replace('Login')}>
+        <TouchableOpacity onPress={async () => {
+          await AsyncStorage.removeItem('@user_session');
+          navigation.replace('Login');
+        }}>
           <Text style={{ color: 'white', fontWeight: 'bold', marginRight: 15 }}>
             Logout
           </Text>
