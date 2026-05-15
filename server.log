@@ -1,0 +1,143 @@
+[2026-02-02T09:42:08.271Z] INFO: Server running on port 3000
+[2026-02-02T09:42:08.402Z] INFO: Connected to MongoDB
+[2026-02-03T06:09:57.679Z] INFO: Server running on port 3000
+[2026-02-03T06:09:57.862Z] INFO: Connected to MongoDB
+[2026-02-03T06:13:01.529Z] INFO: Server running on port 3000
+[2026-02-03T06:13:01.565Z] INFO: Connected to MongoDB
+[2026-02-03T06:16:56.715Z] INFO: Server running on port 3000
+[2026-02-03T06:16:56.765Z] INFO: Connected to MongoDB
+[2026-02-03T06:21:24.183Z] INFO: Server running on port 3000
+[2026-02-03T06:21:24.221Z] INFO: Connected to MongoDB
+[2026-02-03T06:22:48.666Z] INFO: Server running on port 3000
+[2026-02-03T06:22:48.684Z] INFO: Connected to MongoDB
+[2026-02-03T10:26:51.199Z] INFO: Server running on port 3000
+[2026-02-03T10:26:51.225Z] INFO: Connected to MongoDB
+[2026-02-03T10:56:34.186Z] INFO: Server running on port 9920
+[2026-02-03T10:56:34.296Z] INFO: Connected to MongoDB
+[2026-02-05T11:52:36.605Z] INFO: Server running on port 9920
+[2026-02-05T11:52:36.727Z] INFO: Connected to MongoDB
+[2026-02-06T12:11:33.774Z] INFO: Server running on port 9920
+[2026-02-06T12:11:33.853Z] INFO: Connected to MongoDB
+[2026-02-06T12:13:54.431Z] INFO: Server running on port 9920
+[2026-02-06T12:13:54.480Z] INFO: Connected to MongoDB
+[2026-02-06T12:26:01.670Z] INFO: Server running on port 9920
+[2026-02-06T12:26:01.762Z] INFO: Connected to MongoDB
+[2026-02-07T07:01:06.983Z] INFO: Login Request: pradeep
+[2026-02-07T07:01:07.269Z] INFO: Login successful for: pradeep
+[2026-02-07T09:42:09.307Z] INFO: Server running on port 9920
+[2026-02-07T09:42:09.330Z] INFO: Connected to MongoDB
+[2026-02-07T10:47:55.588Z] INFO: Login Request: pradeep
+[2026-02-07T10:47:55.696Z] INFO: Login successful for: pradeep
+[2026-02-07T11:11:03.511Z] INFO: Server running on port 9920
+[2026-02-07T11:11:03.589Z] INFO: Connected to MongoDB
+[2026-02-10T06:57:13.039Z] INFO: Server running on port 9920
+[2026-02-10T06:57:13.061Z] INFO: Connected to MongoDB
+[2026-02-10T07:24:09.127Z] INFO: Login Request: pradeep
+[2026-02-10T07:24:09.268Z] INFO: Login successful for: pradeep
+[2026-02-10T07:30:12.331Z] INFO: Login Request: pradeep
+[2026-02-10T07:30:12.558Z] INFO: Login successful for: pradeep
+[2026-02-10T07:46:38.309Z] INFO: Server running on port 9920
+[2026-02-10T07:46:38.363Z] INFO: Connected to MongoDB
+[2026-02-10T07:53:46.962Z] INFO: Login Request: pradeep
+[2026-02-10T07:53:47.053Z] INFO: Login successful for: pradeep
+[2026-02-10T08:13:57.781Z] INFO: Login Request: pradeep
+[2026-02-10T08:13:57.953Z] INFO: Login successful for: pradeep
+[2026-02-10T09:24:28.576Z] INFO: Server running on port 9920
+[2026-02-10T09:24:28.674Z] INFO: Connected to MongoDB
+[2026-02-10T09:35:30.346Z] INFO: Login Request: pradeep
+[2026-02-10T09:35:31.110Z] INFO: Login successful for: pradeep
+[2026-02-10T10:06:38.875Z] INFO: Login Request: pradeep
+[2026-02-10T10:06:39.050Z] INFO: Login successful for: pradeep
+[2026-02-10T10:14:42.519Z] INFO: Login Request: pradeep
+[2026-02-10T10:14:43.387Z] INFO: Login successful for: pradeep
+[2026-02-10T10:14:52.541Z] INFO: Scan request: ticketCode=106767725624, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-10T10:15:01.526Z] INFO: Scan request: ticketCode=106767725624, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-10T10:20:24.532Z] INFO: Login Request: pradeep
+[2026-02-10T10:20:24.822Z] INFO: Login successful for: pradeep
+[2026-02-10T10:31:06.087Z] INFO: Login Request: pradeep
+[2026-02-10T10:31:06.218Z] INFO: Login successful for: pradeep
+[2026-02-10T10:35:34.537Z] INFO: Server running on port 9920
+[2026-02-10T10:35:34.654Z] INFO: Connected to MongoDB
+[2026-02-10T10:35:58.124Z] INFO: Login Request: pradeep
+[2026-02-10T10:35:58.222Z] INFO: Login successful for: pradeep
+[2026-02-10T11:13:38.695Z] INFO: Login Request: pradeep
+[2026-02-10T11:13:38.844Z] INFO: Login successful for: pradeep
+[2026-02-10T11:19:41.489Z] INFO: Login Request: pradeep
+[2026-02-10T11:19:41.578Z] INFO: Login successful for: pradeep
+[2026-02-10T11:26:23.186Z] INFO: Scan request: ticketCode=TEST123, event_id=697b0739c0df1002da51d8f0
+[2026-02-10T11:26:24.336Z] INFO: Scan request: ticketCode=TEST123, event_id=697b0739c0df1002da51d8f0
+[2026-02-10T11:26:52.454Z] INFO: Scan request: ticketCode=TEST123, event_id=697b0739c0df1002da51d8f0
+[2026-02-10T11:28:36.040Z] INFO: Login Request: pradeep
+[2026-02-10T11:28:36.341Z] INFO: Login successful for: pradeep
+[2026-02-10T11:29:06.475Z] INFO: Scan request: ticketCode=TEST123, event_id=697b0739c0df1002da51d8f0
+[2026-02-10T11:32:29.642Z] INFO: Login Request: prsdeep
+[2026-02-10T11:32:50.030Z] INFO: Login Request: prsdeep
+[2026-02-10T11:33:14.481Z] INFO: Login Request: pradeep
+[2026-02-10T11:33:14.599Z] INFO: Login successful for: pradeep
+[2026-02-10T11:40:06.731Z] INFO: Login Request: pradeep
+[2026-02-10T11:40:07.301Z] INFO: Login successful for: pradeep
+[2026-02-10T12:04:52.133Z] INFO: Server running on port 9920
+[2026-02-10T12:04:52.181Z] INFO: Connected to MongoDB
+[2026-02-10T12:45:18.355Z] INFO: Login Request: pradeep
+[2026-02-10T12:45:18.772Z] INFO: Login successful for: pradeep
+[2026-02-10T12:54:45.742Z] INFO: Scan request: ticketCode=7ca8a2db-73c9-4429-ae91-0b022de54323, event_id=697b0739c0df1002da51d8f0
+[2026-02-10T12:54:49.672Z] INFO: Scan request: ticketCode=7ca8a2db-73c9-4429-ae91-0b022de54323, event_id=697b0739c0df1002da51d8f0
+[2026-02-10T13:00:39.891Z] INFO: Server running on port 9920
+[2026-02-10T13:00:40.139Z] INFO: Connected to MongoDB
+[2026-02-10T14:26:33.528Z] INFO: Debug lookup for: 7ca8a2db-73c9-4429-ae91-0b022de54323
+[2026-02-10T14:28:53.543Z] INFO: Debug lookup for: 7ca8a2db-73c9-4429-ae91-0b022de54323
+[2026-02-11T05:51:51.485Z] INFO: Server running on port 9920
+[2026-02-11T05:51:51.570Z] INFO: Connected to MongoDB
+[2026-02-11T06:05:33.412Z] INFO: Login Request: pradeep
+[2026-02-11T06:05:33.837Z] INFO: Login successful for: pradeep
+[2026-02-11T06:06:07.457Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:06:07.871Z] INFO: Scan success: 3c808670-f002-4632-85fd-e5d0dadf3b96, buyer: Tix Mojo
+[2026-02-11T06:44:34.404Z] INFO: Server running on port 9920
+[2026-02-11T06:44:34.614Z] INFO: Connected to MongoDB
+[2026-02-11T06:45:33.446Z] INFO: Login Request: pradeep
+[2026-02-11T06:45:33.621Z] INFO: Login successful for: pradeep
+[2026-02-11T06:45:56.830Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:46:08.857Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkout"}
+[2026-02-11T06:46:13.252Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:46:13.304Z] INFO: Scan success: 3c808670-f002-4632-85fd-e5d0dadf3b96, buyer: Tix Mojo
+[2026-02-11T06:46:20.247Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:47:06.801Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:47:29.052Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkin"}
+[2026-02-11T06:47:33.172Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkout"}
+[2026-02-11T06:47:42.362Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:47:42.383Z] INFO: Scan success: 3c808670-f002-4632-85fd-e5d0dadf3b96, buyer: Tix Mojo
+[2026-02-11T06:47:59.737Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:48:20.278Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkout"}
+[2026-02-11T06:48:25.492Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:48:25.517Z] INFO: Scan success: 3c808670-f002-4632-85fd-e5d0dadf3b96, buyer: Tix Mojo
+[2026-02-11T06:50:24.093Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkout"}
+[2026-02-11T06:50:33.378Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T06:50:33.754Z] INFO: Scan success: 3c808670-f002-4632-85fd-e5d0dadf3b96, buyer: Tix Mojo
+[2026-02-11T06:51:30.961Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkout"}
+[2026-02-11T08:10:24.113Z] INFO: Server running on port 9920
+[2026-02-11T08:10:24.457Z] INFO: Connected to MongoDB
+[2026-02-11T08:14:00.933Z] INFO: Login Request: pradeep
+[2026-02-11T08:14:01.054Z] INFO: Login successful for: pradeep
+[2026-02-11T08:14:18.264Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T08:14:18.460Z] INFO: Scan success: TIX-2AC4EB6860CE, holder: Tix Mojo, ticketType: VIP Package for 10 ENTRIES
+[2026-02-11T08:14:48.532Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkout"}
+[2026-02-11T08:14:50.971Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"ca3d4251-4596-4315-b099-34f960fcb283","action":"checkin"}
+[2026-02-11T08:14:54.077Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"ca3d4251-4596-4315-b099-34f960fcb283","action":"checkout"}
+[2026-02-11T08:19:11.465Z] INFO: Login Request: pradeep
+[2026-02-11T08:19:12.005Z] INFO: Login successful for: pradeep
+[2026-02-11T08:25:03.841Z] INFO: Server running on port 9920
+[2026-02-11T08:25:04.362Z] INFO: Connected to MongoDB
+[2026-02-11T08:25:20.079Z] INFO: Server running on port 9920
+[2026-02-11T08:25:20.289Z] INFO: Connected to MongoDB
+[2026-02-11T08:26:12.922Z] INFO: Server running on port 9920
+[2026-02-11T08:26:13.049Z] INFO: Connected to MongoDB
+[2026-02-11T08:26:28.307Z] INFO: Login Request: pradeep
+[2026-02-11T08:26:28.445Z] INFO: Login successful for: pradeep
+[2026-02-11T08:29:58.882Z] INFO: Login Request: pradeep
+[2026-02-11T08:29:58.980Z] INFO: Login successful for: pradeep
+[2026-02-11T08:32:18.782Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T08:32:19.097Z] INFO: Scan success: TIX-2AC4EB6860CE, holder: Tix Mojo, ticketType: VIP Package for 10 ENTRIES
+[2026-02-11T08:32:20.256Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T08:32:45.080Z] INFO: Incoming manual-entry body: {"event_id":"6979f2daa94fde06dd3d1e7d","barcode":"3c808670-f002-4632-85fd-e5d0dadf3b96","action":"checkout"}
+[2026-02-11T08:32:54.952Z] INFO: Scan request: ticketCode=3c808670-f002-4632-85fd-e5d0dadf3b96, event_id=6979f2daa94fde06dd3d1e7d
+[2026-02-11T08:32:55.008Z] INFO: Scan success: TIX-2AC4EB6860CE, holder: Tix Mojo, ticketType: VIP Package for 10 ENTRIES
