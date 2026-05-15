@@ -3,7 +3,16 @@
     "allow": [
       "Bash(ipconfig:*)",
       "Bash(ip addr:*)",
-      "Bash(adb logcat:*)"
+      "Bash(adb logcat:*)",
+      "Bash(grep -r \"admin\\\\|demo\\\\|test\" /mnt/d/newscan/login_full/tixmojo_mongo_backend_MERN_scanner --include=*.js --exclude-dir=node_modules)",
+      "Bash(curl -s https://tixmojo.com/api-scanner/events)",
+      "Bash(curl -sI https://tixmojo.com/uploads/coverImage-1774956833103-972777867.jpg)",
+      "Bash(curl -sI https://tixmojo.com/uploads/coverImage-1775905986418-704872536.jpg)",
+      "Bash(curl -sI https://tixmojo.com/uploads/coverImage-1776235394334-15712967.jpg)",
+      "Bash(curl -s https://tixmojo.com/uploads/coverImage-1774956833103-972777867.jpg)",
+      "Bash(curl -s https://tixmojo.com/api-scanner/events -w \"\\\\n---TOTAL_BYTES: %{size_download}, TIME: %{time_total}s\\\\n\")",
+      "Bash(curl -sI \"https://images.unsplash.com/photo-1505236858219-8359eb29e329?w=400\")",
+      "Bash(node --check server.js)"
     ]
   }
 }

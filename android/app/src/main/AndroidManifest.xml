@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tixmojo.scanner">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tixmojo.eventscanner">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -7,7 +7,7 @@
 
     <application
       android:name=".MainApplication"
-      android:label="Tixmojo Scanner"
+      android:label="TixMojo Event Scanner"
       android:icon="@mipmap/ic_launcher"
       android:roundIcon="@mipmap/ic_launcher_round"
       android:allowBackup="false"

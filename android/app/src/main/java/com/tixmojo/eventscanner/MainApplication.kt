@@ -1,4 +1,4 @@
-package com.tixmojo.scanner
+package com.tixmojo.eventscanner
 
 import android.app.Application
 import com.facebook.react.PackageList

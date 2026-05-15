@@ -81,13 +81,13 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.tixmojo.scanner"
+    namespace "com.tixmojo.eventscanner"
     defaultConfig {
-        applicationId "com.tixmojo.scanner"
+        applicationId "com.tixmojo.eventscanner"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 12
-        versionName "1.0.12"
+        versionCode 21
+        versionName "1.0.21"
     }
     signingConfigs {
         // debug {
@@ -114,6 +114,14 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+
+    // Required for Android 15+ 16 KB memory page size compatibility (Google Play, Nov 2025)
+    // Keeps native .so libraries uncompressed + page-aligned in the APK/AAB
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
 }
 // Disable any externalNativeBuildClean* tasks if they exist
 afterEvaluate {
@@ -125,8 +133,8 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
-    // MLKit Barcode Scanning - explicit dependency for QR code detection
-    implementation 'com.google.mlkit:barcode-scanning:17.2.0'
+    // MLKit Barcode Scanning - 17.3.0 added 16 KB memory page size support (Apr 2025)
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

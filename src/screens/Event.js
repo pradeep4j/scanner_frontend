@@ -2,13 +2,13 @@ import React, { useEffect, useLayoutEffect, useState } from 'react';
 import {
   View,
   Text,
+  Image,
   FlatList,
   TouchableOpacity,
   ActivityIndicator,
   StyleSheet,
   Alert,
 } from 'react-native';
-import FastImage from 'react-native-fast-image';
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -56,7 +56,7 @@ const Event = () => {
 
   const fetchEvents = async () => {
     try {
-      const response = await axios.get(`${API_URL}/events`);
+      const response = await axios.get(`${API_URL}/events${user?.organizer_id ? `?organizer_id=${user.organizer_id}` : ''}`);
       const sortedEvents = (response.data || []).sort((a, b) => a.date_from - b.date_from); // Ascending order
       setEvents(sortedEvents);
     } catch (error) {
@@ -96,10 +96,11 @@ const Event = () => {
     return (
       <TouchableOpacity style={styles.eventCard} onPress={() => handleEventSelect(item)}>
         {eventImage && (
-          <FastImage
-            source={{ uri: eventImage, priority: FastImage.priority.normal }}
+          <Image
+            source={{ uri: eventImage }}
             style={styles.eventImage}
-            resizeMode={FastImage.resizeMode.cover}
+            resizeMode="cover"
+            onError={() => console.warn('Event image failed to load:', eventImage)}
           />
         )}
         <Text style={styles.eventTitle}>{item.title}</Text>
@@ -132,10 +133,8 @@ const Event = () => {
         contentContainerStyle={{ paddingBottom: 20 }}
         refreshing={loading}
         onRefresh={fetchEvents}
-        initialNumToRender={3}
-        maxToRenderPerBatch={3}
-        windowSize={5}
-        removeClippedSubviews={true}
+        initialNumToRender={20}
+        removeClippedSubviews={false}
         getItemLayout={(data, index) => (
           { length: 270, offset: 270 * index, index }
         )}
@@ -186,6 +185,5 @@ const styles = StyleSheet.create({
     aspectRatio: 3 / 2,
     borderRadius: 10,
     marginBottom: 10,
-    backgroundColor: '#eee',
   },
 });

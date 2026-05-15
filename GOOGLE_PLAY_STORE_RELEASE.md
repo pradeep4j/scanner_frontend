@@ -1,219 +1,136 @@
-# Google Play Store Release Guide - TixMojo Event Scanner (NEW APP)
+# Google Play Store Release Guide - Tixmojo QR Scanner
 
 ## Overview
 
 This is a **NEW app** to be published on Google Play Store alongside the existing `Tixmojo Scanner` app.
+The old MySQL scanner will be unpublished after this new MongoDB scanner is live.
 
 ### Existing vs New App
 
-| | Existing App | New App (This One) |
-|--|--------------|---------------------|
-| App Name | Tixmojo Scanner | TixMojo Event Scanner |
+| | Existing App (OLD - to be unpublished) | New App (This One) |
+|--|----------------------------------------|---------------------|
+| App Name | Tixmojo Scanner | **Tixmojo QR Scanner** |
 | Package | `com.tixmojo.scanner` | `com.tixmojo.eventscanner` |
 | Backend | MySQL | MongoDB |
-| Status | Production (5 installs) | Pending deployment |
+| API URL | Legacy | `https://tixmojo.com/api-scanner` (port 9920) |
+| Status | Production (5 installs) — unpublish after new app is live | **Ready to deploy** |
 
 ---
 
-## Prerequisites
+## What's Already Done (No Action Needed)
 
-### 1. Google Play Developer Account
+These steps are **already completed** — listed here for reference only:
+
+| Item | Status | Details |
+|------|--------|---------|
+| Package name | ✅ Done | `com.tixmojo.eventscanner` in build.gradle, AndroidManifest.xml, Kotlin files |
+| Keystore | ✅ Done | `android/app/my-release-key.jks` exists |
+| Signing config | ✅ Done | Configured in `android/app/build.gradle` |
+| AAB built | ✅ Done | `android/app/build/outputs/bundle/release/app-release.aab` (18MB) |
+| API URL | ✅ Done | `https://tixmojo.com/api-scanner` in `src/config.js` |
+| App icons (in-app) | ✅ Done | All 5 mipmap densities present |
+| Version | ✅ Done | versionCode: 12, versionName: 1.0.12 |
+
+---
+
+## Release Strategy: Direct to Production
+
+Since we already have a working scanner on Play Store (MySQL version), we **skip all testing tracks** and deploy directly to Production:
+
+```
+❌ Internal testing  — SKIP
+❌ Closed testing    — SKIP
+❌ Open testing      — SKIP
+✅ Production        — Upload AAB directly here
+```
+
+Google still reviews the app (1-7 days) before it goes live — but no testing track is required.
+
+---
+
+## Prerequisites — Prepare Before Starting
+
+### Google Play Developer Account
 - Already have: **Tixmojo** (Account ID: 6364234325343300167)
 
-### 2. App Requirements
+### Assets Needed
 
-| Requirement | Status |
-|-------------|--------|
-| Google Play Developer Account | ✅ Already have |
-| Signed AAB/APK | Required |
-| App Icon (512x512 PNG) | Required |
-| Feature Graphic (1024x500 PNG) | Required |
-| Screenshots (min 2) | Required |
-| Privacy Policy URL | Required |
-| App Description | Required |
+| Asset | Size | Format | Status |
+|-------|------|--------|--------|
+| App icon (Play Store) | 512 × 512 px | PNG (32-bit with alpha) | Export from `ic_launcher.psd` in mipmap-xxxhdpi |
+| Feature graphic | 1024 × 500 px | PNG or JPG | Ask designer — TixMojo branded banner |
+| Screenshots (min 2, phone only) | 1080 × 1920 px | PNG or JPG (static images, NOT videos) | Take on phone: Power + Volume Down |
+| Privacy policy | Live URL | — | `https://tixmojo.com/privacy-policy` |
+| AAB file | — | .aab | ✅ Already built: `android/app/build/outputs/bundle/release/app-release.aab` |
 
----
+### How to Take Screenshots
 
-## New App Configuration
+Screenshots are **static images** (PNG/JPG), NOT videos:
 
-| Field | Value |
-|-------|-------|
-| Package Name | `com.tixmojo.eventscanner` |
-| App Name | TixMojo Event Scanner |
-| Version Code | `12` |
-| Version Name | `1.0.12` |
+1. Install the app on your Android phone (use debug APK or release APK)
+2. Open the app
+3. On each screen, press **Power + Volume Down** simultaneously
+4. Capture these screens:
+   - Login screen
+   - Event list screen
+   - QR Scanner screen
+   - Scan success/result screen
 
----
+### Icon Source Files
 
-## Step 1: Update Package Name (REQUIRED)
-
-Since `com.tixmojo.scanner` is already on Play Store, update to new package:
-
-### 1.1 Update build.gradle
-```gradle
-namespace "com.tixmojo.eventscanner"
-defaultConfig {
-    applicationId "com.tixmojo.eventscanner"
-}
-```
-
-### 1.2 Update AndroidManifest.xml
-```xml
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.tixmojo.eventscanner">
-```
-
-### 1.3 Rename Java folder
-```bash
-mv android/app/src/main/java/com/tixmojo/scanner \
-   android/app/src/main/java/com/tixmojo/eventscanner
-```
-
-### 1.4 Update MainActivity.java & MainApplication.java
-```java
-package com.tixmojo.eventscanner;
-```
+Located at `/mnt/d/Pradeeps_documents/tixmojo/mipmap-hdpi/`:
+- PSD source files available in each density folder
+- Export 512×512 PNG from the xxxhdpi PSD for Play Store icon
 
 ---
 
-## Step 2: Create Keystore (First Time Only)
+## Step 1: Create New App on Google Play Console — ✅ DONE
 
-If you don't have a keystore yet, create one:
-
-```bash
-cd /mnt/d/newscan/scanner/android/app
-
-keytool -genkeypair -v \
-  -storetype PKCS12 \
-  -keystore my-release-key.jks \
-  -alias my-key-alias \
-  -keyalg RSA \
-  -keysize 2048 \
-  -validity 10000
-```
-
-**You will be prompted for:**
-- Keystore password
-- Key password
-- Name, Organization, City, Country
-
-> **CRITICAL:** Save this keystore and passwords securely. You need them for ALL future updates.
+App "Tixmojo QR Scanner" has been created. You are now on the Dashboard.
 
 ---
 
-## Step 3: Configure Signing
+## Dashboard Navigation — What to Skip
 
-Already configured in `android/app/build.gradle`:
+The Dashboard shows 4 sections. Here's what to do:
 
-```gradle
-signingConfigs {
-    release {
-        storeFile file('my-release-key.jks')
-        storePassword 'YOUR_PASSWORD'
-        keyAlias 'my-key-alias'
-        keyPassword 'YOUR_PASSWORD'
-    }
-}
+| Dashboard Section | Action |
+|---|---|
+| **"Start testing now"** (Internal testing) | **SKIP — ignore entirely** |
+| **"Set up your app"** | **START HERE — click "View tasks"** |
+| "Test your app with a target group" (Closed testing) | **SKIP** |
+| "Let anyone sign up to test" (Open testing) | **SKIP** |
+| "Build excitement with pre-registration" | **SKIP** |
+| **"Create and publish a release"** | **DO THIS AFTER Step 4** |
 
-buildTypes {
-    release {
-        signingConfig signingConfigs.release
-        minifyEnabled true
-        shrinkResources true
-        proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-    }
-}
+### Your path (only 2 sections matter):
+```
+1. "Set up your app"            → Complete all mandatory tasks (Steps 2-3)
+2. "Create and publish a release" → Upload AAB to Production (Step 4)
 ```
 
 ---
 
-## Step 4: Prepare App Assets
+## Step 2: Set Up Your App — Click "View tasks"
 
-### A. App Icon
-- Size: 512 x 512 pixels
-- Format: PNG (32-bit with alpha)
-- Location: Create and save for Play Store upload
+Click **"View tasks"** under "Set up your app". Complete each task until all show green checkmarks.
 
-### B. Feature Graphic
-- Size: 1024 x 500 pixels
-- Format: PNG or JPEG
-- Used for Play Store header
+### 2A. Store Listing
 
-### C. Screenshots (Required)
-Minimum 2 screenshots per device type:
+Go to **Grow** → **Store presence** → **Main store listing**
 
-| Device Type | Size |
-|-------------|------|
-| Phone | 1080 x 1920 px (or 16:9) |
-| 7" Tablet | 1200 x 1920 px |
-| 10" Tablet | 1600 x 2560 px |
+### A. Text Content
 
-**Recommended Screenshots:**
-1. Login screen
-2. Event list screen
-3. QR Scanner screen
-4. Scan success screen
+**App name:** Tixmojo QR Scanner
 
-### D. Privacy Policy
-- Host a privacy policy page online
-- Example: `https://tixmojo.com/privacy-policy`
-- Required for apps that access camera
-
----
-
-## Step 5: Build the AAB
-
-```bash
-# Navigate to project
-cd /mnt/d/newscan/scanner
-
-# Clean previous builds
-cd android && ./gradlew clean
-
-# Build AAB (Android App Bundle)
-./gradlew bundleRelease
-```
-
-### Output Location:
-```
-android/app/build/outputs/bundle/release/app-release.aab
-```
-
----
-
-## Step 6: Create App on Google Play Console
-
-### A. Login to Play Console
-1. Go to [Google Play Console](https://play.google.com/console)
-2. Click **Create app**
-
-### B. App Details
-Fill in the following:
-
-| Field | Value |
-|-------|-------|
-| App name | TixMojo Event Scanner |
-| Default language | English (United States) |
-| App or game | App |
-| Free or paid | Free |
-
-3. Accept the declarations
-4. Click **Create app**
-
----
-
-## Step 7: Store Listing
-
-### A. Main Store Listing
-
-**Short Description (max 80 chars):**
+**Short description (max 80 chars):**
 ```
 Official QR scanner for TixMojo event ticket check-in
 ```
 
-**Full Description (max 4000 chars):**
+**Full description (max 4000 chars):**
 ```
-TixMojo Event Scanner is the official QR code scanning app for event organizers and staff.
+Tixmojo QR Scanner is the official QR code scanning app for event organizers and staff.
 
 Features:
 - Fast QR code scanning for ticket validation
@@ -234,40 +151,52 @@ This app is designed for event staff and organizers using the TixMojo ticketing 
 ```
 
 ### B. Graphics
-Upload:
-- App icon (512x512)
-- Feature graphic (1024x500)
-- Screenshots (minimum 2)
+
+Upload these **static images** (NOT videos):
+
+| Asset | Size | Notes |
+|-------|------|-------|
+| App icon | 512 × 512 px PNG | Export from PSD source |
+| Feature graphic | 1024 × 500 px PNG/JPG | TixMojo branded banner |
+| Phone screenshots | 1080 × 1920 px PNG/JPG | Minimum 2, recommended 4 |
 
 ### C. Categorization
+
 - Category: **Events** or **Business**
 - Tags: ticketing, scanner, events, QR code
 
+Click **Save**
+
 ---
 
-## Step 8: App Content
+## Step 3: App Content (Still inside "Set up your app" tasks)
+
+Go to **Policy** → **App content** and complete ALL sections:
 
 ### A. Privacy Policy
-- Add your privacy policy URL
-- Example: `https://tixmojo.com/privacy-policy`
+- Enter URL: `https://tixmojo.com/privacy-policy`
 
 ### B. App Access
 - Select: **All or some functionality is restricted**
-- Provide test credentials:
-  ```
-  Login: demo
-  Password: demo123
-  ```
+- Click "Manage" → Add new instructions:
+```
+Name: Test Account
+Username/Email: demo
+Password: demo123
+Instructions: Use these credentials to log in and access the scanner functionality
+```
 
 ### C. Ads
 - Select: **No, my app does not contain ads**
 
 ### D. Content Rating
-- Complete the questionnaire
-- Likely rating: **Everyone**
+- Click "Start questionnaire"
+- Answer honestly (no violence, no sexual content, etc.)
+- Expected rating: **Everyone**
+- Click "Submit"
 
 ### E. Target Audience
-- Select: **18 and over** (business app)
+- Select: **18 and over** (business/staff app)
 
 ### F. News App
 - Select: **No**
@@ -276,32 +205,39 @@ Upload:
 - Select: **No**
 
 ### H. Data Safety
-Fill in the data safety form:
-- Camera: Used for QR scanning
-- Network: Used to verify tickets
-- No personal data collected beyond login
+
+| Question | Answer |
+|----------|--------|
+| Does your app collect or share data? | Yes |
+| Camera | Yes — for QR code scanning |
+| Is data encrypted in transit? | Yes |
+| Can users request data deletion? | Yes |
+| Personal data types | Login credentials only |
 
 ---
 
-## Step 9: Release App
+## Step 4: Upload AAB — Direct to Production (under "Create and publish a release")
 
-### A. Create Production Release
-1. Go to **Release** > **Production**
-2. Click **Create new release**
+Once ALL tasks in "Set up your app" show green checkmarks, go back to Dashboard and click **"View tasks"** under **"Create and publish a release"**.
 
-### B. App Signing
-- Choose **Let Google manage and protect your app signing key** (Recommended)
-- Or upload your own key
+1. Go to **Release** → **Production**
+2. Click **"Create new release"**
 
-### C. Upload AAB
-- Upload `app-release.aab`
-- Wait for processing
+3. **App signing by Google Play:**
+   - Select: **"Let Google manage and protect your app signing key"** (recommended)
 
-### D. Release Notes
+4. **Upload App Bundle:**
+   - Click "Upload"
+   - Select file: `android/app/build/outputs/bundle/release/app-release.aab` (18MB)
+   - Wait for upload and processing to complete
+
+5. **Release name:** `1.0.12` (auto-filled from AAB)
+
+6. **Release notes:**
 ```
 Version 1.0.12
 
-Initial release of TixMojo Event Scanner app.
+Initial release of Tixmojo QR Scanner.
 
 Features:
 - Fast QR code scanning for ticket validation
@@ -312,87 +248,87 @@ Features:
 - Modern UI with 4K camera support
 ```
 
-### E. Review and Publish
-1. Click **Review release**
-2. Fix any errors/warnings
-3. Click **Start rollout to Production**
+7. Click **"Save"**
 
 ---
 
-## Step 10: Review Process
+## Step 5: Review & Publish
 
-- Google reviews new apps (typically 1-7 days)
-- You'll receive email notification when approved
-- App will be live on Play Store after approval
-
----
-
-## Checklist Before Submission
-
-### App Quality
-- [ ] App tested on physical device
-- [ ] QR scanning works correctly
-- [ ] Login/logout works
-- [ ] Event list loads with images
-- [ ] Offline mode works
-- [ ] No crashes
-
-### Store Listing
-- [ ] App name set
-- [ ] Short description written
-- [ ] Full description written
-- [ ] App icon uploaded (512x512)
-- [ ] Feature graphic uploaded (1024x500)
-- [ ] Screenshots uploaded (min 2)
-- [ ] Category selected
-- [ ] Privacy policy URL added
-
-### App Content
-- [ ] Privacy policy completed
-- [ ] App access instructions provided
-- [ ] Content rating completed
-- [ ] Target audience set
-- [ ] Data safety form completed
-
-### Release
-- [ ] AAB uploaded
-- [ ] Release notes written
-- [ ] All errors resolved
+1. Click **"Review release"**
+2. Fix any errors/warnings:
+   - Missing store listing fields → go back to Step 2
+   - Missing app content sections → go back to Step 3
+   - Missing screenshots → upload in Step 2
+3. Once all green, click **"Start rollout to Production"**
+4. Confirm in the dialog
 
 ---
 
-## Post-Launch
+## Step 6: Wait for Google Review
 
-### Monitor
-- Check **Statistics** for downloads
-- Check **Ratings and reviews** for feedback
-- Check **Android vitals** for crashes
+- New apps: **1-7 days** review period
+- You'll get email notification when approved or rejected
+- Check Play Console dashboard for status updates
 
-### Updates
-For future updates:
-1. Increment `versionCode` in `build.gradle`
+---
+
+## Step 7: Post-Launch
+
+### After Approval
+1. **Test** — Search "Tixmojo QR Scanner" on Play Store, download, verify scanning works against MongoDB backend
+2. **Share** — Send Play Store link to organizers/staff
+3. **Unpublish old app** — Go to "Tixmojo Scanner" (MySQL) → unpublish (do NOT delete, preserves package name)
+4. **Monitor** — Check Statistics, Ratings, Android Vitals for crashes
+
+### For Future Updates
+1. Increment `versionCode` in `android/app/build.gradle`
 2. Update `versionName`
-3. Build new AAB
-4. Upload to Play Console
+3. Build new AAB: `cd android && ./gradlew clean && ./gradlew bundleRelease`
+4. Upload to Play Console → Production → Create new release
 5. Add release notes
-6. Publish
+6. Publish (updates typically reviewed faster than new apps)
+
+---
+
+## Checklist
+
+### Before Submission
+- [ ] 512×512 app icon PNG exported from PSD
+- [ ] 1024×500 feature graphic created by designer
+- [ ] 2-4 phone screenshots (static images, NOT videos) taken from device
+- [ ] Privacy policy page live at `https://tixmojo.com/privacy-policy`
+- [ ] Test credentials ready (demo / demo123)
+- [ ] AAB file ready: `android/app/build/outputs/bundle/release/app-release.aab` (18MB)
+
+### On Play Console
+- [ ] App created as "Tixmojo QR Scanner" → Free → App
+- [ ] Store listing complete (name, descriptions, icon, feature graphic, screenshots)
+- [ ] All App Content sections completed (privacy, rating, ads, data safety, etc.)
+- [ ] AAB uploaded directly to **Production** release (skip all testing tracks)
+- [ ] Release notes written
+- [ ] All errors/warnings resolved
+- [ ] "Start rollout to Production" clicked
+
+### After Approval
+- [ ] Downloaded and tested from Play Store
+- [ ] Old MySQL scanner ("Tixmojo Scanner") unpublished
+- [ ] Play Store link shared with organizers
 
 ---
 
 ## Troubleshooting
 
 ### "Package name already exists"
-- `com.tixmojo.scanner` is already used by your existing app
-- This new app uses `com.tixmojo.eventscanner`
-- Ensure all files have the new package name before building
+- `com.tixmojo.scanner` is already used by the old app
+- This new app uses `com.tixmojo.eventscanner` — no conflict
 
 ### "App rejected"
 - Read rejection reason in Play Console
-- Common issues: missing privacy policy, restricted access without instructions
+- Common issues: missing privacy policy, restricted access without test credentials
 
-### "Signing key mismatch" (for updates)
-- Must use same keystore for all updates
-- If using Play App Signing, upload key to Google
+### "Signing key mismatch" (for future updates)
+- Must use same keystore (`my-release-key.jks`) for all updates
+- If using Play App Signing, Google manages the key after first upload
 
 ---
 
@@ -400,17 +336,18 @@ For future updates:
 
 | File | Purpose |
 |------|---------|
-| `android/app/my-release-key.jks` | Signing keystore |
+| `android/app/build/outputs/bundle/release/app-release.aab` | **Upload this to Play Store** |
+| `android/app/my-release-key.jks` | Signing keystore — NEVER lose this |
 | `android/app/build.gradle` | Package name, version & signing config |
-| `src/config.js` | API URL configuration |
+| `src/config.js` | API URL: `https://tixmojo.com/api-scanner` |
 | `android/app/src/main/AndroidManifest.xml` | Package name & permissions |
-| `android/app/src/main/java/com/tixmojo/eventscanner/` | Java source files |
+| `android/app/src/main/java/com/tixmojo/eventscanner/` | Kotlin source files |
 
 ---
 
-## Backend Configuration
+## Backend Configuration (VPS - already running)
 
-Ensure production backend `.env` is set:
+PM2 process `scanners` on port 9920:
 
 ```
 MONGO_URI=mongodb://localhost:27017/tixmojo
@@ -418,31 +355,25 @@ PORT=9920
 IMAGE_BASE_URL=http://147.79.70.30
 ```
 
+Accessed via: `https://tixmojo.com/api-scanner` (Apache/Nginx proxy)
+
 ---
 
-## Quick Commands
+## Quick Commands (for future rebuilds)
 
 ```bash
 # Clean build
-cd android && ./gradlew clean
+cd /mnt/d/newscan/scanner/android && ./gradlew clean
 
-# Build debug APK (for testing)
-./gradlew assembleDebug --no-daemon --max-workers=2 
+# Build debug APK (for testing on device)
+./gradlew assembleDebug --no-daemon --max-workers=2
 
 # Build release APK
-./gradlew assembleRelease --no-daemon --max-workers=2 
+./gradlew assembleRelease --no-daemon --max-workers=2
 
-# Build release AAB (for Play Store)
+# Build release AAB (for Play Store upload)
 ./gradlew bundleRelease
 
-# Check APK/AAB info
-bundletool dump manifest --bundle=app-release.aab
+# Check AAB info
+bundletool dump manifest --bundle=app/build/outputs/bundle/release/app-release.aab
 ```
-
----
-
-## Support
-
-- [Google Play Console Help](https://support.google.com/googleplay/android-developer)
-- [App Content Guidelines](https://support.google.com/googleplay/android-developer/answer/9878810)
-- [Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)

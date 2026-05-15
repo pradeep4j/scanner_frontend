@@ -18,12 +18,11 @@
     "react": "19.0.0",
     "react-native": "0.78.1",
     "react-native-dotenv": "^3.4.11",
-    "react-native-fast-image": "^8.6.3",
     "react-native-gesture-handler": "^2.24.0",
     "react-native-reanimated": "^3.17.1",
     "react-native-safe-area-context": "^5.3.0",
     "react-native-screens": "^4.9.2",
-    "react-native-vision-camera": "^4.6.4"
+    "react-native-vision-camera": "^4.7.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
